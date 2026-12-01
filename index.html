@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Docmify — Free PDF Tools</title>
+<meta name="description" content="Docmify by NayonCodeX — free all-in-one PDF tools that run 100% in your browser. View, merge, split, rotate PDFs, convert images to PDF and add text stamps. No upload, no account, files never leave your device.">
+<meta name="keywords" content="docmify, pdf tools, merge pdf, split pdf, rotate pdf, images to pdf, pdf editor, free pdf tools, offline pdf, PWA, Bangla pdf, NayonCodeX">
+<meta name="author" content="Nayon Ahamed — NayonCodeX">
+<meta name="theme-color" content="#d6362c">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://github.com/NayonCodeX/DOCMIFY">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Docmify — Free PDF Tools">
+<meta property="og:description" content="Free PDF tools in your browser: view, merge, split, rotate, images to PDF and text stamps. 100% client-side, your files never leave your device. By NayonCodeX.">
+<meta property="og:url" content="https://github.com/NayonCodeX/DOCMIFY">
+<meta property="og:site_name" content="Docmify">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Docmify — Free PDF Tools">
+<meta name="twitter:description" content="Free PDF tools in your browser: view, merge, split, rotate, images to PDF and text stamps. 100% client-side. By NayonCodeX.">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="apple-touch-icon" href="icon.svg">
+<link rel="stylesheet" href="styles.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="logo" aria-hidden="true"><svg width="34" height="34" viewBox="0 0 48 48" role="img" aria-label="Docmify logo"><rect x="8" y="4" width="32" height="40" rx="4" fill="#ffffff"/><path d="M32 4 L40 12 L40 12 L32 4 Z" fill="#ffffff"/><path d="M32 4 L40 12 L32 12 Z" fill="#f3b8b4"/><rect x="14" y="18" width="20" height="3" rx="1.5" fill="#d6362c"/><rect x="14" y="25" width="20" height="3" rx="1.5" fill="#8a93a6"/><rect x="14" y="32" width="14" height="3" rx="1.5" fill="#8a93a6"/><text x="24" y="15" text-anchor="middle" font-size="7.5" font-weight="bold" fill="#d6362c" font-family="sans-serif">PDF</text></svg></span>
+    <div>
+      <h1>Docmify</h1>
+      <small>Free PDF Tools • by NayonCodeX</small>
+    </div>
+  </div>
+  <div class="top-actions">
+    <button id="themeBtn" class="icon-btn" type="button" title="Dark / Light mode" aria-label="Toggle dark mode">Dark</button>
+    <button id="installBtn" class="btn small hidden" type="button">Install</button>
+  </div>
+</header>
+
+<main>
+  <p class="intro">Free all-in-one PDF tools — view, merge, split, rotate, images to PDF and text stamps. Everything runs in your browser; your files never leave your device. / আপনার ফাইল আপনার ডিভাইসেই থাকে, কোথাও আপলোড হয় না।</p>
+
+  <section class="card" aria-label="Add files">
+    <h2>Add files / ফাইল যোগ করুন</h2>
+    <div id="dropZone" class="dropzone" tabindex="0" role="button" aria-label="Drop PDF or image files here, or tap to choose files">
+      <p class="drop-title">Drop PDF or image files here</p>
+      <p class="hint">or tap to choose files — PDF, JPG, PNG</p>
+      <button id="pickBtn" class="btn primary" type="button">Choose files</button>
+      <input id="fileInput" type="file" accept="application/pdf,.pdf,image/jpeg,.jpg,.jpeg,image/png,.png" multiple class="hidden" aria-label="Choose PDF or image files">
+    </div>
+    <div class="row between">
+      <p id="emptyFiles" class="hint">No files added yet.</p>
+      <button id="clearFilesBtn" class="btn small hidden" type="button">Clear all files</button>
+    </div>
+    <ul id="filesList" class="file-list"></ul>
+  </section>
+
+  <section class="card" aria-label="PDF viewer">
+    <h2>View PDF / পিডিএফ দেখুন</h2>
+    <p id="viewerEmpty" class="hint">Add a PDF above, then tap “View” on it to read it here.</p>
+    <div id="viewerControls" class="viewer-controls hidden">
+      <p id="viewerFileName" class="viewer-name"></p>
+      <div class="row wrap">
+        <button id="prevPageBtn" class="btn small" type="button">‹ Prev</button>
+        <label class="page-label">Page
+          <input id="pageInput" type="number" min="1" value="1" aria-label="Page number">
+          <span id="pageCountText">of 1</span>
+        </label>
+        <button id="nextPageBtn" class="btn small" type="button">Next ›</button>
+        <button id="zoomOutBtn" class="btn small" type="button" aria-label="Zoom out">−</button>
+        <span id="zoomText" class="zoom-text">100%</span>
+        <button id="zoomInBtn" class="btn small" type="button" aria-label="Zoom in">+</button>
+        <button id="fitWidthBtn" class="btn small" type="button">Fit width</button>
+      </div>
+    </div>
+    <div id="viewerWrap" class="viewer-wrap hidden">
+      <canvas id="pdfCanvas"></canvas>
+    </div>
+    <div id="thumbs" class="thumbs" aria-label="Page thumbnails"></div>
+    <p id="thumbsNote" class="hint hidden"></p>
+  </section>
+
+  <section class="card" aria-label="Merge PDFs">
+    <h2>Merge PDFs / একত্র করুন</h2>
+    <p class="hint">Tick two or more PDFs below, in the order you want them merged. Use the up / down buttons to reorder.</p>
+    <p id="mergeEmpty" class="hint">Add at least two PDFs to merge.</p>
+    <ul id="mergeList" class="file-list"></ul>
+    <button id="mergeBtn" class="btn primary" type="button" disabled>Merge selected PDFs</button>
+  </section>
+
+  <section class="card" aria-label="Split or extract pages">
+    <h2>Split / Extract pages / পাতা আলাদা করুন</h2>
+    <label>PDF file
+      <select id="splitFile" aria-label="PDF file to split"></select>
+    </label>
+    <label>Pages to keep <span class="hint-inline">— e.g. 1,3,5-7</span>
+      <input id="splitPages" type="text" aria-label="Pages to extract, for example 1,3,5-7">
+    </label>
+    <button id="splitBtn" class="btn primary" type="button">Extract pages to new PDF</button>
+  </section>
+
+  <section class="card" aria-label="Rotate pages">
+    <h2>Rotate pages / পাতা ঘোরান</h2>
+    <label>PDF file
+      <select id="rotateFile" aria-label="PDF file to rotate"></select>
+    </label>
+    <label>Pages <span class="hint-inline">— e.g. 2,4-5 (leave empty for all pages)</span>
+      <input id="rotatePages" type="text" aria-label="Pages to rotate, leave empty for all pages">
+    </label>
+    <label>Rotate by
+      <select id="rotateAngle" aria-label="Rotation angle">
+        <option value="90">90° clockwise</option>
+        <option value="180">180°</option>
+        <option value="270">270° clockwise (90° anti-clockwise)</option>
+      </select>
+    </label>
+    <button id="rotateBtn" class="btn primary" type="button">Rotate and download</button>
+  </section>
+
+  <section class="card" aria-label="Images to PDF">
+    <h2>Images to PDF / ছবি থেকে পিডিএফ</h2>
+    <p class="hint">Add JPG or PNG images above. Each image becomes one A4 page, in the order shown. Use the up / down buttons to reorder.</p>
+    <p id="imagesEmpty" class="hint">Add at least one image to convert.</p>
+    <ul id="imageList" class="file-list"></ul>
+    <button id="imagesBtn" class="btn primary" type="button" disabled>Create PDF from images</button>
+  </section>
+
+  <section class="card" aria-label="Add text stamp">
+    <h2>Add text stamp / লেখা বসান</h2>
+    <p class="hint">Write text on one page of a PDF — for example a title, a note or a watermark.</p>
+    <label>PDF file
+      <select id="stampFile" aria-label="PDF file to stamp"></select>
+    </label>
+    <div class="row">
+      <label>Page number
+        <input id="stampPage" type="number" min="1" value="1" aria-label="Page number for the stamp">
+      </label>
+      <label>Font size
+        <input id="stampSize" type="number" min="8" max="120" value="36" aria-label="Font size">
+      </label>
+    </div>
+    <label>Text
+      <input id="stampText" type="text" maxlength="200" aria-label="Stamp text">
+    </label>
+    <div class="row">
+      <label>Position
+        <select id="stampPos" aria-label="Stamp position">
+          <option value="center">Centre of page</option>
+          <option value="top-center">Top centre</option>
+          <option value="bottom-center">Bottom centre</option>
+          <option value="top-left">Top left</option>
+          <option value="bottom-left">Bottom left</option>
+          <option value="bottom-right">Bottom right</option>
+        </select>
+      </label>
+      <label>Colour
+        <input id="stampColor" type="color" value="#d6362c" aria-label="Stamp colour">
+      </label>
+    </div>
+    <button id="stampBtn" class="btn primary" type="button">Add stamp and download</button>
+  </section>
+
+  <section class="card" aria-label="Results">
+    <h2>Results / ফলাফল</h2>
+    <p id="resultsEmpty" class="hint">Your finished PDFs will appear here with download links.</p>
+    <ul id="resultsList" class="file-list"></ul>
+    <button id="clearResultsBtn" class="btn small hidden" type="button">Clear results</button>
+  </section>
+
+  <div id="statusBox" class="status-box" role="status" aria-live="polite">
+    <p id="statusText" class="status-text">Ready. Add a PDF or an image to begin.</p>
+    <div id="progressWrap" class="progress-wrap hidden"><div id="progressBar" class="progress-bar"></div></div>
+  </div>
+</main>
+
+<div id="toast" class="toast hidden" role="status"></div>
+
+<footer>
+  <p>Docmify v1.0 — free &amp; open source by <a href="https://github.com/NayonCodeX">NayonCodeX</a> • 100% in-browser • Your files never leave your device.</p>
+  <p>ডকমিফাই — সম্পূর্ণ ব্রাউজারেই চলে, আপনার ফাইল কোথাও যায় না।</p>
+  <p><a href="https://github.com/NayonCodeX/DOCMIFY">github.com/NayonCodeX/DOCMIFY</a></p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

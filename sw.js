@@ -1,7 +1,9 @@
 /* Docmify service worker: cache-first for the same-origin app shell only.
- * CDN scripts (PDF.js, pdf-lib) are never cached here — they load from the CDN. */
-var CACHE = 'docmify-v1';
-var FILES = ['index.html', 'styles.css', 'app.js', 'manifest.json', 'icon.svg'];
+ * PDF.js and pdf-lib are vendored locally under vendor/ and cached here,
+ * so the app works fully offline. Cross-origin requests are never cached. */
+var CACHE = 'docmify-v2';
+var FILES = ['index.html', 'styles.css', 'app.js', 'manifest.json', 'icon.svg',
+  'vendor/pdf.min.js', 'vendor/pdf.worker.min.js', 'vendor/pdf-lib.min.js'];
 
 self.addEventListener('install', function (event) {
   event.waitUntil(
@@ -22,7 +24,7 @@ self.addEventListener('activate', function (event) {
 self.addEventListener('fetch', function (event) {
   if (event.request.method !== 'GET') return;
   var url = new URL(event.request.url);
-  if (url.origin !== self.location.origin) return; /* cross-origin (CDN) requests: network only, never cached */
+  if (url.origin !== self.location.origin) return; /* cross-origin requests: network only, never cached */
   event.respondWith(
     caches.match(event.request).then(function (cached) {
       return cached || fetch(event.request).then(function (res) {

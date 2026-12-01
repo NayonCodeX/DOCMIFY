@@ -1,1 +1,24 @@
-{"background_color":"#fdf6f5","description":"Free all-in-one PDF tools in your browser: view, merge, split, rotate PDFs, convert images to PDF and add text stamps. 100% client-side by NayonCodeX.","display":"standalone","icons":[{"purpose":"any","sizes":"any","src":"icon.svg","type":"image/svg+xml"}],"lang":"en","name":"Docmify","short_name":"Docmify","start_url":"index.html","theme_color":"#d6362c"}
+{
+  "background_color": "#fdf6f5",
+  "description": "Free all-in-one PDF tools in your browser: view, merge, split, rotate PDFs, convert images to PDF and add text stamps. 100% client-side by NayonCodeX.",
+  "display": "standalone",
+  "icons": [
+    {
+      "purpose": "any",
+      "sizes": "any",
+      "src": "icon.svg",
+      "type": "image/svg+xml"
+    },
+    {
+      "purpose": "maskable",
+      "sizes": "any",
+      "src": "icon.svg",
+      "type": "image/svg+xml"
+    }
+  ],
+  "lang": "en",
+  "name": "Docmify",
+  "short_name": "Docmify",
+  "start_url": "index.html",
+  "theme_color": "#d6362c"
+}

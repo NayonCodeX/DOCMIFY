@@ -133,6 +133,9 @@ input:focus, select:focus, textarea:focus { outline: 2px solid var(--accent); ou
   z-index: 50; max-width: 90vw; text-align: center;
 }
 footer { max-width: 960px; margin: 0 auto; padding: 8px 16px 40px; color: var(--muted); font-size: 13px; text-align: center; }
+.credit-title { margin: 0 0 2px; font-size: 14px; font-weight: 700; color: var(--text); }
+.credit-links { margin: 0 0 10px; }
+.credit-links a { margin: 0 4px; }
 @media (max-width: 480px) {
   .brand h1 { font-size: 19px; }
   main { padding: 12px; }

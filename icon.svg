@@ -1,1 +1,29 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="96" fill="#d6362c"/><rect x="116" y="72" width="280" height="368" rx="24" fill="#ffffff"/><path d="M336 72 L396 132 L336 132 Z" fill="#f3b8b4"/><rect x="156" y="196" width="200" height="18" rx="9" fill="#d6362c"/><rect x="156" y="244" width="200" height="18" rx="9" fill="#8a93a6"/><rect x="156" y="292" width="200" height="18" rx="9" fill="#8a93a6"/><rect x="156" y="340" width="140" height="18" rx="9" fill="#8a93a6"/><text x="256" y="168" text-anchor="middle" font-size="44" font-weight="bold" fill="#d6362c" font-family="sans-serif">PDF</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#d6362c"/>
+      <stop offset="1" stop-color="#8e2a63"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="96" fill="url(#bg)"/>
+  <!-- back page (merge) -->
+  <rect x="140" y="84" width="264" height="336" rx="24" fill="#ef9a94"/>
+  <!-- front page with folded corner -->
+  <path d="M104 140 a24 24 0 0 1 24-24 h184 l64 64 v248 a24 24 0 0 1-24 24 H128 a24 24 0 0 1-24-24 z" fill="#ffffff"/>
+  <path d="M312 116 L376 180 L312 180 Z" fill="#f0c9c6"/>
+  <!-- text lines -->
+  <rect x="144" y="224" width="192" height="18" rx="9" fill="#d6362c"/>
+  <rect x="144" y="272" width="192" height="18" rx="9" fill="#9aa3b2"/>
+  <rect x="144" y="320" width="192" height="18" rx="9" fill="#9aa3b2"/>
+  <rect x="144" y="368" width="128" height="18" rx="9" fill="#9aa3b2"/>
+  <!-- merge badge -->
+  <circle cx="368" cy="380" r="54" fill="#d6362c" stroke="#ffffff" stroke-width="10"/>
+  <g stroke="#ffffff" stroke-width="10" stroke-linecap="round" fill="none">
+    <path d="M352 362 L368 378"/>
+    <path d="M384 362 L368 378"/>
+    <path d="M368 378 V394"/>
+  </g>
+  <circle cx="352" cy="360" r="9" fill="#ffffff"/>
+  <circle cx="384" cy="360" r="9" fill="#ffffff"/>
+  <circle cx="368" cy="396" r="9" fill="#ffffff"/>
+</svg>

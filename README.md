@@ -5,13 +5,15 @@ View, merge, split, rotate PDFs, convert images to PDF and add text stamps — a
 
 > ডকমিফাই — পিডিএফ টুলস সম্পূর্ণ আপনার ব্রাউজারেই চলে। কোনো অ্যাকাউন্ট লাগে না, ফাইল কোথাও আপলোড হয় না।
 
+## 🌐 Live Demo
+
+**[Try Docmify live](https://nayoncodex.github.io/DOCMIFY/)** — the app runs directly in your browser via GitHub Pages, no download needed.
+
 ## ⬇️ Download
 
 **[⬇️ Download Docmify (ZIP)](https://github.com/NayonCodeX/DOCMIFY/archive/refs/heads/main.zip)** — one click, the whole app downloads as a ZIP file. Unzip it and double-click `index.html`.
 
 Or on GitHub: click the green **Code** button → **Download ZIP**.
-
-**🌐 Use it online (no download needed):** https://nayoncodex.github.io/DOCMIFY/
 
 ## ✨ Features
 
@@ -25,7 +27,7 @@ Or on GitHub: click the green **Code** button → **Download ZIP**.
 - **📊 File info** — see each file's name, page count or image size, and file size
 - **📥 Results & downloads** — every finished PDF appears in the results list with a download button
 - **🌙 Dark / Light mode**
-- **📴 Works offline** — PWA manifest + service worker, installable on phone and desktop (PDF tools need internet the first time to load the PDF libraries from CDN; the app shell itself works offline after that)
+- **📴 Works offline** — PWA manifest + service worker, installable on phone and desktop. The PDF libraries (PDF.js and pdf-lib) are bundled locally in `vendor/`, so all PDF tools work fully offline
 - **📱 Mobile-first, responsive** — designed for phones first, works on desktop too
 - **🌐 Bangla + English** — UI text in both languages where sensible
 
@@ -39,7 +41,7 @@ Anyone can download and use it — no build step, no install, no server:
    git clone https://github.com/NayonCodeX/DOCMIFY.git
    cd DOCMIFY
    ```
-2. **Open:** Double-click `index.html` — the app opens in your browser (internet needed the first time so the PDF libraries load from CDN).
+2. **Open:** Double-click `index.html` — the app opens in your browser. Everything works offline; no internet needed.
 3. **Install (optional):** In Chrome/Edge on Android or desktop, use the **Install** button in the app (or the browser's "Install app" menu) to add it to your home screen.
 4. **Use:** Drop a PDF or image onto the app, then pick a tool:
    - **View:** tap **View** on any PDF to read it — use ‹ Prev / Next ›, zoom, or tap a thumbnail.
@@ -50,8 +52,6 @@ Anyone can download and use it — no build step, no install, no server:
    - **Text stamp:** choose a PDF, page, text, position, size and colour, tap **Add stamp and download**.
    - Every result downloads automatically and also stays in the **Results** list until you clear it.
 
-> **Live app:** https://nayoncodex.github.io/DOCMIFY/ — the app runs directly in your browser via GitHub Pages, no download needed.
-
 ## 🗂 Files
 
 | File | What it does |
@@ -60,8 +60,9 @@ Anyone can download and use it — no build step, no install, no server:
 | `styles.css` | Mobile-first design, dark/light theme |
 | `app.js` | All logic: viewing, merge, split, rotate, images to PDF, text stamp |
 | `manifest.json` | PWA manifest (installable) |
-| `sw.js` | Service worker (offline cache for the app shell only) |
+| `sw.js` | Service worker (offline cache) |
 | `icon.svg` | App icon |
+| `vendor/` | PDF.js and pdf-lib bundled locally — no CDN needed |
 | `sitemap.xml` / `robots.txt` | Search-engine discoverability |
 
 ## 🔒 Privacy
@@ -71,15 +72,12 @@ Your files are processed **100% in your browser** (PDF.js for viewing, pdf-lib f
 ## 🛠 Built with
 
 Plain HTML, CSS and JavaScript — no framework, no build step, no server.
-- [PDF.js 3.11.174](https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js) (CDN) — PDF viewing and rendering
-- [pdf-lib 1.17.1](https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js) (CDN) — merge, split, rotate, images to PDF, text stamps
+- PDF.js 3.11.174 (bundled in `vendor/`) — PDF viewing and rendering
+- pdf-lib 1.17.1 (bundled in `vendor/`) — merge, split, rotate, images to PDF, text stamps
 
 ## 👤 Author
 
-**Nayon Ahamed — NayonCodeX**
-- GitHub: https://github.com/NayonCodeX
-- Email: treadingnayon@gmail.com
-- Company: NayonCodeX Technologies, Bangladesh
+Made by Nayon Ahamed — [NayonCodeX](https://github.com/NayonCodeX) — [Facebook](https://facebook.com/NayonAhamedOfficial)
 
 ## 📄 License
 

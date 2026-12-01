@@ -3,7 +3,7 @@
  * No file is ever uploaded: everything runs in this browser. */
 'use strict';
 
-var PDFJS_WORKER = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+var PDFJS_WORKER = 'vendor/pdf.worker.min.js';
 var MAX_THUMBS = 60;
 var A4 = [595.28, 841.89];
 
@@ -51,6 +51,7 @@ var files = []; /* {id, name, size, kind:'pdf'|'image', bytes:Uint8Array, pageCo
 var nextId = 1;
 var results = []; /* {name, url, size} */
 var viewer = { fileId: null, pdfDoc: null, page: 1, scale: 1, rendering: false, queued: null };
+var thumbToken = 0; /* bumped whenever a new file is opened, so a stale thumbnail run stops */
 var deferredPrompt = null;
 
 /* ---------- library check ---------- */
@@ -365,6 +366,7 @@ async function renderThumbs() {
   box.innerHTML = '';
   $('thumbsNote').classList.add('hidden');
   if (!viewer.pdfDoc) return;
+  var token = ++thumbToken; /* opening another file invalidates this run */
   var total = viewer.pdfDoc.numPages;
   var count = Math.min(total, MAX_THUMBS);
   if (total > MAX_THUMBS) {
@@ -373,6 +375,7 @@ async function renderThumbs() {
     note.classList.remove('hidden');
   }
   for (var n = 1; n <= count; n++) {
+    if (token !== thumbToken) return; /* a newer file was opened — stop */
     try {
       var page = await viewer.pdfDoc.getPage(n);
       var viewport = page.getViewport({ scale: 0.18 });
@@ -387,11 +390,14 @@ async function renderThumbs() {
       b.addEventListener('click', function () {
         viewer.page = parseInt(this.dataset.page, 10);
         renderPage();
+        markActiveThumb();
       });
       box.appendChild(b);
     } catch (e) { /* skip a page that will not render */ }
+    if (token !== thumbToken) return;
     if (n % 5 === 0) await tick();
   }
+  if (token !== thumbToken) return;
   markActiveThumb();
 }
 function markActiveThumb() {
@@ -418,8 +424,17 @@ $('zoomInBtn').addEventListener('click', function () {
 $('zoomOutBtn').addEventListener('click', function () {
   viewer.scale = Math.max(0.5, viewer.scale - 0.25); renderPage();
 });
-$('fitWidthBtn').addEventListener('click', function () {
-  viewer.scale = 1; renderPage();
+$('fitWidthBtn').addEventListener('click', async function () {
+  if (!viewer.pdfDoc) return;
+  try {
+    var page = await viewer.pdfDoc.getPage(viewer.page);
+    var vp = page.getViewport({ scale: 1 });
+    var avail = $('viewerWrap').clientWidth - 16; /* container padding */
+    viewer.scale = (vp.width > 0 && avail > 0)
+      ? Math.max(0.5, Math.min(3, avail / vp.width))
+      : 1;
+  } catch (e) { viewer.scale = 1; }
+  renderPage();
 });
 
 /* ---------- page-range parser ---------- */

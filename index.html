@@ -79,6 +79,7 @@
         <span id="zoomText" class="zoom-text">100%</span>
         <button id="zoomInBtn" class="btn small" type="button" aria-label="Zoom in">+</button>
         <button id="fitWidthBtn" class="btn small" type="button">Fit width</button>
+        <button id="copyTextBtn" class="btn small" type="button">Copy page text</button>
       </div>
     </div>
     <div id="viewerWrap" class="viewer-wrap hidden">
@@ -127,7 +128,13 @@
 
   <section class="card" aria-label="Images to PDF">
     <h2>Images to PDF / ছবি থেকে পিডিএফ</h2>
-    <p class="hint">Add JPG or PNG images above. Each image becomes one A4 page, in the order shown. Use the up / down buttons to reorder.</p>
+    <p class="hint">Add JPG or PNG images above. Each image becomes one page, in the order shown. Use the up / down buttons to reorder.</p>
+    <label>Page size
+      <select id="imagePageSize" aria-label="Page size for images to PDF">
+        <option value="A4">A4 (210 × 297 mm)</option>
+        <option value="LETTER">US Letter (8.5 × 11 in)</option>
+      </select>
+    </label>
     <p id="imagesEmpty" class="hint">Add at least one image to convert.</p>
     <ul id="imageList" class="file-list"></ul>
     <button id="imagesBtn" class="btn primary" type="button" disabled>Create PDF from images</button>
@@ -186,7 +193,7 @@
 <footer class="credit" aria-label="About this app">
   <p class="credit-title">Made by Nayon Ahamed</p>
   <p class="credit-links"><a href="https://github.com/NayonCodeX">GitHub</a> <span aria-hidden="true">•</span> <a href="https://facebook.com/NayonAhamedOfficial">Facebook</a></p>
-  <p>Docmify v1.0 — free &amp; open source • 100% in-browser • Your files never leave your device.</p>
+  <p>Docmify v1.1.0 — free &amp; open source • 100% in-browser • Your files never leave your device.</p>
   <p>ডকমিফাই — সম্পূর্ণ ব্রাউজারেই চলে, আপনার ফাইল কোথাও যায় না।</p>
   <p><a href="https://github.com/NayonCodeX/DOCMIFY">github.com/NayonCodeX/DOCMIFY</a></p>
 </footer>

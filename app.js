@@ -5,7 +5,6 @@
 
 var PDFJS_WORKER = 'vendor/pdf.worker.min.js';
 var MAX_THUMBS = 60;
-var A4 = [595.28, 841.89];
 
 function $(id) { return document.getElementById(id); }
 function tick() { return new Promise(function (r) { setTimeout(r, 0); }); }
@@ -56,8 +55,8 @@ var deferredPrompt = null;
 
 /* ---------- library check ---------- */
 function libsReady() {
-  if (typeof pdfjsLib === 'undefined') { setStatus('Error: PDF.js failed to load. Check your internet connection and reload.'); return false; }
-  if (typeof PDFLib === 'undefined') { setStatus('Error: pdf-lib failed to load. Check your internet connection and reload.'); return false; }
+  if (typeof pdfjsLib === 'undefined') { setStatus('Error: PDF.js failed to load. Reload the page and try again.'); return false; }
+  if (typeof PDFLib === 'undefined') { setStatus('Error: pdf-lib failed to load. Reload the page and try again.'); return false; }
   return true;
 }
 if (typeof pdfjsLib !== 'undefined') {
@@ -436,6 +435,23 @@ $('fitWidthBtn').addEventListener('click', async function () {
   } catch (e) { viewer.scale = 1; }
   renderPage();
 });
+$('copyTextBtn').addEventListener('click', async function () {
+  if (!viewer.pdfDoc) { toast('Open a PDF first.'); return; }
+  try {
+    var page = await viewer.pdfDoc.getPage(viewer.page);
+    var content = await page.getTextContent();
+    var text = content.items.map(function (it) { return it.str; }).join(' ');
+    if (!text.trim()) { toast('No text on this page to copy.'); return; }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      await navigator.clipboard.writeText(text);
+      toast('Page ' + viewer.page + ' text copied.');
+    } else {
+      toast('Copying is not supported in this browser.');
+    }
+  } catch (e) {
+    toast('Could not read the text on this page.');
+  }
+});
 
 /* ---------- page-range parser ---------- */
 /* "1,3,5-7" -> [0, 2, 4, 5, 6] (0-based, sorted, unique). Returns null on bad input. */
@@ -574,17 +590,19 @@ $('imagesBtn').addEventListener('click', async function () {
   busy(btn, true); setProgress(0); setStatus('Building PDF from ' + imgs.length + ' image(s)…');
   try {
     var out = await PDFLib.PDFDocument.create();
+    var pageSize = $('imagePageSize').value === 'LETTER' ? PDFLib.PageSizes.Letter : PDFLib.PageSizes.A4;
+    var pageLabel = $('imagePageSize').value === 'LETTER' ? 'US Letter' : 'A4';
     var margin = 24;
-    var maxW = A4[0] - margin * 2, maxH = A4[1] - margin * 2;
+    var maxW = pageSize[0] - margin * 2, maxH = pageSize[1] - margin * 2;
     for (var i = 0; i < imgs.length; i++) {
       var f = imgs[i];
       var isPng = f.name.toLowerCase().endsWith('.png') || f.bytes[0] === 0x89;
       var img = isPng ? await out.embedPng(f.bytes) : await out.embedJpg(f.bytes);
       var dims = img.scaleToFit(maxW, maxH);
-      var page = out.addPage(PDFLib.PageSizes.A4);
+      var page = out.addPage(pageSize);
       page.drawImage(img, {
-        x: (A4[0] - dims.width) / 2,
-        y: (A4[1] - dims.height) / 2,
+        x: (pageSize[0] - dims.width) / 2,
+        y: (pageSize[1] - dims.height) / 2,
         width: dims.width,
         height: dims.height
       });
@@ -594,7 +612,7 @@ $('imagesBtn').addEventListener('click', async function () {
     var bytes = await out.save();
     setProgress(null);
     downloadBytes(bytes, 'docmify-images.pdf');
-    setStatus('Created docmify-images.pdf from ' + imgs.length + ' image(s) (' + formatBytes(bytes.length) + ').');
+    setStatus('Created docmify-images.pdf (' + pageLabel + ') from ' + imgs.length + ' image(s) (' + formatBytes(bytes.length) + ').');
   } catch (e) {
     setProgress(null);
     setStatus('Images-to-PDF failed: ' + (e && e.message ? e.message : 'unknown error.'));
